@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>상팔자 — 당신은 왕이 될 상인가? · 사주·타로·관상</title>
+<meta name="description" content="생일만 넣으면 사주 원국, 오늘의 타로, 전생, 사진 관상·점 관상, 동물상까지. 한 장의 감정서로 보는 상팔자.">
+<meta property="og:title" content="상팔자 — 당신은 왕이 될 상인가?">
+<meta property="og:description" content="사주·타로·관상을 한 장의 감정서로. 생일만 넣으면 바로 봐요.">
+<meta property="og:image" content="og.jpg"><meta property="og:type" content="website"><meta name="theme-color" content="#f4eee2">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="fonts/nm.css"><link rel="stylesheet" href="fonts/hj.css">
+<style>
+@font-face{font-family:Osw;src:url(fonts/oswald.woff2)}
+@font-face{font-family:Stm;src:url(fonts/stm.woff2)}
+:root{--bg:#f4eee2;--card:#fbf8f1;--line:#d8ccb8;--ink:#1f1a16;--cream:#f4eee2;--gold:#a8321f;--seal:#a8321f;--red:#a8321f;--txt:#1f1a16;--sub:#6f6258;--serif:'Nanum Myeongjo','Hanja',serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.6 "Noto Sans KR",-apple-system,sans-serif;overscroll-behavior:none}
+body{background:var(--bg) radial-gradient(#0000000a 1px,transparent 1px) 0 0/5px 5px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:var(--txt);background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:11px 12px;width:100%}
+.hj{font-family:'Hanja','Nanum Myeongjo',serif;font-weight:700}
+.app{max-width:520px;margin:0 auto;min-height:100%;padding:0 0 84px}
+header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid var(--line);margin:0 0 6px}
+header .brand{display:flex;align-items:center;gap:10px}
+header .sealbox{width:38px;height:38px;background:var(--seal);color:#f8efe0;display:grid;place-items:center;font-size:21px;border-radius:3px;box-shadow:inset 0 0 0 2px #f8efe055}
+header h1{margin:0;font:800 21px var(--serif);letter-spacing:.06em;color:var(--ink)}
+header small{display:block;font-size:11.5px;color:var(--sub);letter-spacing:.12em}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line)}
+section.tab{padding:10px 18px 20px}
+.k{font:600 12px "Noto Sans KR",sans-serif;letter-spacing:.2em;color:var(--seal)}
+h2{margin:4px 0 12px;font:800 25px/1.35 var(--serif)}
+h3{font-family:var(--serif)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px;margin:12px 0}
+.box.ink{background:var(--ink);color:#f4eee2;border-color:var(--ink)}
+.box.ink .muted{color:#cbbfae}
+.row{display:flex;gap:8px}
+.muted{color:var(--sub);font-size:13px}
+.btn{display:block;width:100%;padding:14px;border-radius:4px;background:var(--ink);color:#f8f2e6;font-weight:700;font-size:16px;text-align:center}
+.btn.seal{background:var(--seal)}
+.btn.light{background:#f8f2e6;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:#f4eee2f2;border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom));z-index:20}
+nav .in{display:flex;width:100%;max-width:520px}
+nav button{flex:1;padding:6px 0;font-size:11.5px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:1px;min-height:48px}
+nav button b{font:700 19px/1.1 'Hanja','Nanum Myeongjo',serif}
+nav button[aria-pressed=true]{color:var(--seal);font-weight:700}
+/* 카드 뽑기 */
+.fan{position:relative;height:300px;margin:8px 0 4px}
+.fan .c{position:absolute;left:50%;bottom:10px;width:118px;margin-left:-59px;transform-origin:50% 140%;transition:transform .35s}
+.fan .c svg,.cardbox svg,.cardbox img,.fan .c img{display:block;width:100%;height:auto;aspect-ratio:300/538;border-radius:9px;box-shadow:0 10px 22px #3a28184d;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.fan .c:active{transform:translateY(-14px)}
+.fanhint{text-align:center;margin:46px 0 0}
+.todaytop{display:flex;gap:14px;align-items:center;margin:4px 0 0}
+.cardbox{width:150px;flex:none;position:relative;perspective:900px}
+.flip{position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.flip.on{transform:rotateY(180deg)}
+.flip>div{backface-visibility:hidden}
+.flip .fr{position:absolute;inset:0;transform:rotateY(180deg)}
+.dev{animation:dev 2.6s ease-out both}
+@keyframes dev{0%{filter:brightness(.05) sepia(1) blur(6px) contrast(.6)}40%{filter:brightness(.45) sepia(.9) blur(3px)}100%{filter:none}}
+.dial{flex:1;text-align:center}
+.dial svg{width:100%;max-width:170px;display:block;margin:0 auto}
+.dial .lb{font-size:12px;color:var(--sub)}
+.dial .tm{font:800 14px var(--serif);margin-top:2px}
+.headline{font:800 19px/1.5 var(--serif);margin:16px 0 6px;padding-top:14px;border-top:2px solid var(--ink)}
+.stars{color:var(--seal);letter-spacing:3px;font-size:16px}
+.gk{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--card);margin:12px 0}
+.gk>div{padding:14px}
+.gk>div+div{border-left:1px solid var(--line)}
+.gk .t{font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:6px}
+.gk .t .hj{font-size:15px;margin-right:4px}
+.list{margin:6px 0 0;padding:0;list-style:none}
+.list li{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.list li:last-child{border:0}
+.list li b{min-width:92px;color:var(--sub);font-weight:600}
+.chip{display:inline-block;padding:2px 9px;border-radius:3px;background:#efe6d6;border:1px solid var(--line);font-size:13px;margin:2px 4px 2px 0}
+.lock{position:relative}
+.lock.locked>*:not(.lockcover){filter:blur(5px);user-select:none;pointer-events:none}
+.lockcover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:6px;text-align:center;background:#f4eee2aa;font-weight:700;color:var(--seal)}
+.lock.locked .lockcover{display:flex}
+.talk{border-left:3px solid var(--seal);padding:4px 0 4px 14px;font:700 15.5px/1.7 var(--serif)}
+/* 사주 원국 */
+.wonguk{width:100%;border-collapse:collapse;text-align:center;background:var(--card);border:1px solid var(--ink)}
+.wonguk th,.wonguk td{border:1px solid var(--line);padding:6px 2px;font-size:12.5px}
+.wonguk thead th{background:#ece3d2;font-weight:700}
+.wonguk th.rl{width:44px;color:var(--sub);font-weight:600;background:#f4eee2}
+.wonguk td.me{background:#efe3cf}
+.wonguk .gz{font-size:34px;line-height:1.15;padding:8px 2px 2px}
+.wonguk .rd{display:block;font-size:11px;color:var(--sub);font-family:"Noto Sans KR";font-weight:500;line-height:1.3}
+.wonguk .tap{cursor:pointer;text-decoration:underline dotted #a8321f88;text-underline-offset:3px}
+.tapnote{font-size:12px;color:var(--seal);margin:8px 0 0}
+.pmean{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;text-align:center}
+.pmean button{background:var(--card);border:1px solid var(--line);padding:8px 2px;font-size:11.5px;line-height:1.45;color:var(--sub);border-radius:3px}
+.pmean button b{display:block;color:var(--seal);font-size:13px}
+.bars{display:grid;gap:4px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;width:100%;text-align:left;padding:5px 0;border-bottom:1px dashed var(--line)}
+.bar:last-child{border:0}
+.bar span.n{width:62px}
+.bar i{display:block;height:9px}
+.bar em{font-style:normal;color:var(--sub);font-size:12px;margin-left:auto}
+.ellist{font-size:13px;line-height:1.55}
+.ellist div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #e6dccb}
+.ellist div:last-child{border:0}
+.ellist b{flex:none;width:60px}
+.album{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.album div{aspect-ratio:300/538;border-radius:4px;overflow:hidden;background:#e8dfcd;display:grid;place-items:center;color:#a8988a;font:500 14px Osw}
+.album svg,.album img{width:100%;height:100%;object-fit:cover;display:block}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);opacity:0;background:#1f1a16ee;color:#f4eee2;padding:10px 16px;border-radius:4px;font-size:14px;transition:.25s;z-index:60;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sheet{position:fixed;inset:0;z-index:50;background:#1f1a1699;display:flex;flex-direction:column;justify-content:flex-end}
+.sheet .in{background:var(--bg);border-top:3px solid var(--ink);border-radius:10px 10px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;max-width:520px;width:100%;margin:0 auto}
+.seg{display:flex;background:#e8dfcd;border-radius:4px;padding:3px}
+.seg button{flex:1;padding:9px;border-radius:3px;color:var(--sub)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#f4eee2;font-weight:700}
+.cam{position:relative;border-radius:4px;overflow:hidden;background:#000;aspect-ratio:3/4}
+.cam video,.cam img{width:100%;height:100%;object-fit:cover;display:block}
+.preview{width:100%;border-radius:4px;display:block;margin-top:10px;border:1px solid var(--line)}
+.free{font-size:11px;background:var(--ink);color:#f4eee2;border-radius:3px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.premcard{position:relative;background:var(--ink);color:#f4eee2;padding:18px;margin:16px 0 0;border-radius:4px}
+.premcard .stampx{position:absolute;right:16px;top:14px;border:2px solid #d0533a;color:#d0533a;padding:3px 5px;transform:rotate(8deg);font-size:15px;line-height:1.1}
+.premcard h3{margin:4px 0;font-size:20px}
+.premcard p{color:#cbbfae;font-size:13px;margin:4px 0 12px}
+.rep h3{margin:18px 0 6px;color:var(--seal);font-size:18px}.rep p{margin:6px 0}.rep .yr{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}.rep .yr b{min-width:74px}
+.exh{display:flex;gap:14px;align-items:center;margin:4px 0 12px}
+.exh .big{width:64px;height:64px;flex:none;border:2px solid var(--seal);display:grid;place-items:center;font-size:36px}
+.who{display:flex;gap:6px;overflow-x:auto;margin:0 -18px 10px;padding:0 18px 4px;scrollbar-width:none}.who::-webkit-scrollbar{display:none}
+.whob{flex:none;padding:8px 14px;border:1px solid var(--line);background:var(--card);border-radius:99px;font-size:13.5px;min-height:40px}
+.whob[aria-pressed=true]{background:var(--ink);color:#f4eee2;border-color:var(--ink);font-weight:700}
+.whob.add{border-style:dashed;color:var(--seal)}
+.gsi{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e6dccb}
+.gsi .hj{flex:none;width:44px;height:44px;border:1.5px solid var(--seal);color:var(--seal);display:grid;place-items:center;font-size:15px;line-height:1.05;text-align:center}
+.gsi b{display:block;font-size:14px;margin-bottom:2px}
+.gsi p{margin:0;font-size:14px;line-height:1.65}
+.mole{display:flex;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.mole:first-child{border:0}
+.mole .no{flex:none;width:26px;height:26px;border-radius:50%;background:var(--seal);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700}
+.vd{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border:1.5px solid;margin-left:6px;transform:rotate(-2deg)}
+.vd.good,.vd.keep{color:#2f5d3a}.vd.mid{color:#6f6258}.vd.bad{color:#a8321f}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.topics button{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px 4px;font-size:13px;line-height:1.3;min-height:64px}
+.topics button b{display:block;font:700 20px/1.2 'Hanja','Nanum Myeongjo',serif;color:var(--seal)}
+.topics button[aria-pressed=true]{background:var(--ink);color:#f4eee2;border-color:var(--ink)}
+.topics button[aria-pressed=true] b{color:#e0b866}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.slot{text-align:center;font-size:12px;color:var(--sub)}
+.slot .sb{aspect-ratio:300/538;border:1.5px dashed var(--line);border-radius:8px;margin-bottom:4px;overflow:hidden;position:relative;perspective:700px}
+.slot .sb .fl{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.slot .sb .fl.on{transform:rotateY(180deg)}
+.slot .sb .fl>*{position:absolute;inset:0;backface-visibility:hidden}
+.slot .sb .fl .fr{transform:rotateY(180deg)}
+.slot .sb svg,.slot .sb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:7px}
+.spread{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.spread button{aspect-ratio:300/538;padding:0;transition:transform .25s,opacity .3s}
+.spread button svg{width:100%;height:100%;display:block;border-radius:5px;box-shadow:0 4px 10px #3a28183d}
+.spread button:active{transform:translateY(-6px)}
+.spread button.used{opacity:0;pointer-events:none;transform:scale(.6)}
+.rd{display:flex;gap:12px;padding:14px 0;border-top:1px solid #e6dccb}
+.rd:first-child{border:0;padding-top:4px}
+.rd img{width:74px;flex:none;border-radius:5px;box-shadow:0 4px 10px #3a28183d}
+.rd .ps{font-size:12px;font-weight:700;color:var(--seal);letter-spacing:.05em}
+.rd b{display:block;font:800 16px var(--serif);margin:2px 0 4px}
+.rd p{margin:0 0 4px;font-size:14px;line-height:1.65}
+.verdict{display:flex;gap:14px;align-items:center}
+.verdict .big{width:64px;height:64px;flex:none;border:2.5px solid;display:grid;place-items:center;font-size:34px;transform:rotate(-4deg)}
+.anim,.pcard{display:flex;gap:12px;padding:12px 0}
+.pcard{border-top:1px solid #e6dccb}
+.pa{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#e0b866;display:grid;place-items:center;font-size:24px}
+.pa.big{width:64px;height:64px;font-size:32px;background:var(--seal);color:#fff}
+.anim b,.pcard b{display:block;font:800 16px var(--serif)}
+.anim p,.pcard p{margin:0;font-size:14px;line-height:1.65}
+.ps{font-size:12px;font-weight:700;color:var(--seal)}
+#plBody p{margin:0 0 10px}
+.rare{display:inline-block;font:700 12px "Noto Sans KR";letter-spacing:.05em;color:#1f1a16;background:linear-gradient(90deg,#f3d98a,#c9a24a);padding:2px 8px;border-radius:3px;margin-bottom:4px}
+#webBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));z-index:19;background:#1f1a16;color:#f4eee2;border-radius:99px;padding:7px 14px;font-size:12.5px;box-shadow:0 4px 12px #0003;white-space:nowrap}
+body.web .app{padding-bottom:120px}
+.legal{font-size:11.5px;color:#8a7d70;text-align:center;margin-top:18px}
+</style></head>
+<body>
+<div class="app">
+  <header><div class="brand"><div class="sealbox hj">相</div><div><h1>상팔자</h1><small id="hello">당신은 왕이 될 상인가?</small></div></div><button class="iconbtn" id="bSet" aria-label="설정"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1a16" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+
+  <section class="tab" id="tToday">
+    <div class="who" id="whoT"></div>
+    <div class="k" id="todayK">TODAY</div>
+    <h2 id="todayH">오늘의 카드를 한 장 뽑아 보세요</h2>
+    <div id="pickArea"><div class="fan" id="fan"></div><p class="muted fanhint">마음을 가라앉히고, 끌리는 카드 한 장을 눌러요</p></div>
+    <div id="resultArea" hidden>
+      <div class="k" id="rDay"></div>
+      <div class="todaytop">
+        <div class="cardbox"><div class="flip" id="flip"><div id="cBack"></div><div class="fr" id="cFront"></div></div></div>
+        <div class="dial"><div class="lb">오늘의 운세 지수</div><svg viewBox="0 0 120 78" aria-hidden="true"><path d="M12 68a48 48 0 0 1 96 0" fill="none" stroke="#e2d8c6" stroke-width="9"/><path id="dialArc" d="M12 68a48 48 0 0 1 96 0" fill="none" stroke="#a8321f" stroke-width="9" pathLength="100" stroke-dasharray="0 100"/><text id="dialNum" x="60" y="66" text-anchor="middle" font-family="Nanum Myeongjo,serif" font-weight="800" font-size="30" fill="#1f1a16">0</text></svg><div class="stars" id="rStars"></div><div class="tm" id="rTheme"></div></div>
+      </div>
+      <p class="headline" id="rLine"></p>
+      <p id="rCard" style="margin:0;font-size:14px"></p>
+      <p id="rRel" class="muted" style="margin:6px 0 0"></p>
+      <div class="gk">
+        <div><div class="t" style="color:#a8321f"><span class="hj">忌</span>조심할 것</div><div id="rCare"></div>
+          <div class="lock" id="lkAvoid" style="margin-top:8px"><div><div class="t" style="color:#a8321f;margin-top:4px">피할 것</div><div id="rAvoid"></div></div><div class="lockcover">평생 이용권</div></div></div>
+        <div><div class="t"><span class="hj">吉</span>행운</div><div style="font-size:14px">색 · <b id="rColor"></b></div>
+          <div class="lock" id="lkLucky"><div style="font-size:14px;line-height:1.75">물건 · <span id="rItem"></span><br>숫자 · <span id="rNum"></span><br>방향 · <span id="rDir"></span><br>시간 · <span id="rTime"></span><br>음식 · <span id="rFood"></span></div><div class="lockcover">평생 이용권으로<br>전부 보기</div></div></div>
+      </div>
+      <div class="box"><div class="k" id="voiceK">한마디</div><div class="talk" id="rTalk" style="margin-top:8px"></div></div>
+      <div class="row"><button class="btn" id="bSaveToday">폴라로이드로 저장</button></div>
+      <button class="btn ghost" id="bFace" style="margin-top:10px">셀카·착장으로 오늘 운세 더 보기</button>
+    </div>
+  </section>
+
+  <section class="tab" id="tMe" hidden>
+    <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="k">四柱八字 · 내 사주</div><h2 id="meH" style="margin-bottom:4px">내 사주</h2></div><div class="muted" id="meBirth" style="text-align:right;margin-bottom:8px"></div></div>
+    <div class="who" id="who"></div><div class="row" id="whoEdit" hidden style="justify-content:flex-end;gap:14px;margin:-4px 0 8px"><button class="muted" id="bEditP" style="text-decoration:underline">정보 고치기</button><button class="muted" id="bDelP" style="text-decoration:underline">삭제</button></div>
+    <table class="wonguk" id="wonguk"></table>
+    <p class="tapnote">밑줄 친 글자와 단어를 누르면 뜻이 나와요</p>
+    <div class="pmean" id="pmean"></div>
+    <p class="muted" id="meNote" style="margin:10px 0 0"></p>
+    <div class="box ink"><div class="k" style="color:#e0937f">나를 뜻하는 한 글자 · 일간</div>
+      <div class="exh" style="margin:10px 0 6px"><div class="big hj" id="meDayH" style="color:#e0b866;border-color:#d0533a"></div><div><h3 id="meKey" style="margin:0;font-size:17px"></h3><div class="muted" id="meDayImg"></div></div></div>
+      <p id="meNature" style="margin:4px 0"></p><p class="muted" id="meGood" style="margin:4px 0 0"></p></div>
+    <div class="box"><div class="k">五行 · 오행 균형</div><p class="muted" style="margin:2px 0 8px">여덟 글자는 모두 나무·불·흙·쇠·물 중 하나예요. 눌러서 뜻을 보세요.</p><div class="bars" id="bars"></div><p id="meEl" style="margin:10px 0 0;font-size:14px"></p></div>
+    <div class="lock" id="lkMe"><div>
+      <div class="box"><div class="k">사주의 힘</div><p id="meStr" style="margin:4px 0"></p><p id="meTen" style="margin:4px 0"></p><div id="meShin"></div></div>
+      <div class="box"><div class="k">연애 · 돈 · 일</div><ul class="list"><li><b>연애</b><span id="meLove"></span></li><li><b>돈</b><span id="meMoney"></span></li><li><b>일</b><span id="meWork"></span></li></ul></div>
+    </div><div class="lockcover">평생 이용권으로 자세히 보기</div></div>
+    <div class="box ink" style="margin-top:12px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><div class="k" style="color:#e0b866">前生 · 전생 이야기</div><h3 id="plTitle" style="margin:4px 0 8px;font-size:19px"></h3></div><div class="hj" style="font-size:30px;color:#c9a24a">前生</div></div>
+      <div id="plBody" style="font-size:14.5px;line-height:1.75"></div>
+      <button class="btn light" id="bSavePast" style="margin-top:10px">전생 카드 저장</button></div>
+    <button class="btn ghost" id="bGuide" style="margin-top:4px">사주 읽는 법 처음부터 보기</button>
+    <div class="premcard"><div class="stampx hj">鑑定</div>
+      <div class="k" style="color:#e0b866">精密 鑑定書</div><h3>전문 사주 리포트</h3>
+      <p>결혼운 시기 · 배우자상 · 잘 맞는 띠 · 10년 대운 · 내년 달별 흐름 · 재물·직업·건강까지 한 권으로</p>
+      <button class="btn light" id="bPremium">감정서 받기 · <span id="premPrice">49,000원</span></button>
+    </div>
+  </section>
+
+  <section class="tab" id="tAsk" hidden>
+    <div class="who" id="whoA"></div>
+    <div class="k">問 · 고민 타로</div><h2 id="askH">고민을 고르고 카드 3장을 뽑아요</h2>
+    <div id="askStep1">
+      <div class="topics" id="topics"></div>
+      <label class="muted" style="display:block;margin-top:12px">고민을 한 줄로 적어 보세요 (선택)</label><input id="askQ" maxlength="40" placeholder="예: 이 사람한테 먼저 연락해도 될까?">
+      <button class="btn" id="bAskGo" style="margin-top:14px">카드 섞기</button>
+      <p class="muted" style="margin:8px 0 0">마음속으로 고민을 떠올리면서 섞어 주세요.</p>
+    </div>
+    <div id="askStep2" hidden>
+      <div class="slots" id="slots"></div>
+      <p class="muted" id="askHint" style="text-align:center;margin:12px 0 8px">끌리는 카드를 차례로 3장 눌러요</p>
+      <div class="spread" id="spread"></div>
+    </div>
+    <div id="askStep3" hidden>
+      <div id="askOut"></div>
+      <button class="btn seal" id="bAskSave" style="margin-top:10px">고민 타로 저장</button>
+      <button class="btn ghost" id="bAskAgain" style="margin-top:8px">다른 고민 보기</button>
+    </div>
+  </section>
+
+  <section class="tab" id="tMatch" hidden>
+    <div class="k">MATCH 4 CUT</div><h2>둘이 뽑는 궁합 4컷</h2>
+    <div class="lock" id="lkMatch"><div>
+      <div class="box">
+        <label class="muted">상대 이름</label><input id="mName" placeholder="예: 민지" maxlength="10">
+        <div class="row" style="margin-top:8px"><input id="mDate" type="date"><select id="mHour"></select></div>
+        <button class="btn" id="bMatch" style="margin-top:12px">궁합 카드 뽑기</button>
+      </div>
+      <div id="matchOut" hidden><img class="preview" id="matchImg" alt="궁합 4컷"><div class="box" id="matchTxt"></div><button class="btn" id="bSaveMatch">4컷 저장</button></div>
+    </div><div class="lockcover">궁합 4컷은 평생 이용권 기능이에요</div></div>
+  </section>
+
+  <section class="tab" id="tAlbum" hidden>
+    <div class="k">CARD ALBUM</div><h2>카드 앨범 <span class="muted" id="albCount"></span></h2>
+    <p class="muted">매일 뽑은 카드가 모여요. 78장을 다 모아 보세요.</p>
+    <div class="album" id="album"></div>
+    <div class="box"><div class="k">지난 운세</div><div id="history" class="muted">아직 기록이 없어요</div></div>
+  </section>
+
+  <p class="legal">상팔자의 운세는 재미로 보는 콘텐츠예요 · 사진과 정보는 내 폰에만 저장돼요</p>
+</div>
+
+<nav><div class="in">
+  <button data-t="tToday" aria-pressed="true"><b>今</b>오늘</button>
+  <button data-t="tAsk"><b>問</b>고민</button>
+  <button data-t="tMe"><b>命</b>내 사주</button>
+  <button data-t="tMatch"><b>合</b>궁합</button>
+  <button data-t="tAlbum"><b>集</b>앨범</button>
+</div></nav>
+
+<!-- 처음 정보 입력 -->
+<div class="sheet" id="onb" hidden><div class="in">
+  <div class="k">WELCOME</div><h2>내 사주로 오늘의 카드를 읽어 드려요</h2>
+  <p class="muted">생년월일은 폰 안에만 저장되고 어디로도 보내지 않아요.</p>
+  <label class="muted">이름(별명)</label><input id="oName" maxlength="10" placeholder="예: 지훈">
+  <label class="muted" style="display:block;margin-top:10px">생년월일 (양력)</label><input id="oDate" type="date" value="1990-01-01">
+  <label class="muted" style="display:block;margin-top:10px">태어난 시간</label><select id="oHour"></select>
+  <label class="muted" style="display:block;margin-top:10px">성별</label><div class="seg" id="oGender"><button data-g="M">남자</button><button data-g="F">여자</button></div>
+  <p class="muted" style="margin:6px 0 0">음력 생일만 알면 양력으로 바꿔서 넣어 주세요. 시간을 모르면 "모름"으로 둬도 돼요.</p>
+  <button class="btn" id="bOnb" style="margin-top:16px">시작하기</button>
+</div></div>
+
+<!-- 설정 -->
+<div class="sheet" id="set" hidden><div class="in">
+  <div class="k">SETTINGS</div><h2>설정</h2>
+  <label class="muted">말투</label>
+  <div class="seg" id="voiceSeg"><button data-v="friend">다정한 친구</button><button data-v="grandma">점집 할머니</button><button data-v="fact">직설 팩폭</button></div>
+  <p class="muted" id="voiceNote" style="margin:6px 0 14px"></p>
+  <button class="btn ghost" id="bEdit">내 생년월일 고치기</button>
+  <div class="box" id="proBox"><b>평생 이용권 990원</b><p class="muted" style="margin:4px 0 10px">한 번 결제로 사주 자세히·궁합 4컷·행운 전부·말투 3종·얼굴 운세 전체가 열려요. 구독 아니에요.</p>
+    <button class="btn" id="bBuy">평생 이용권 사기</button><button class="btn ghost" id="bRestore" style="margin-top:8px">이미 샀어요 (구매 복원)</button></div>
+  <button class="btn ghost" id="bSetClose" style="margin-top:8px">닫기</button>
+  <p class="legal">운세는 재미로 보는 콘텐츠예요. 중요한 결정은 스스로 판단해 주세요.</p>
+</div></div>
+
+<!-- 얼굴·착장 운세 -->
+<div class="sheet" id="face" hidden><div class="in">
+  <div class="k">FACE & OUTFIT</div><h2>오늘의 얼굴·착장 운세</h2>
+  <p class="muted">셀카나 오늘 입은 옷이 보이게 찍어 주세요. 사진은 폰 안에서만 분석해요.</p>
+  <div class="cam"><video id="fVideo" playsinline muted></video><img id="fShot" alt="" hidden></div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="bShoot">찍기</button><button class="btn ghost" id="bPick" style="flex:.6">앨범</button></div>
+  <input type="file" id="fPick" accept="image/*" hidden>
+  <div id="faceOut" hidden><div class="box"><div class="k">오늘의 얼굴 · 옷 운세</div><div id="faceTxt" style="margin-top:6px"></div></div>
+    <div id="gsOut" hidden>
+      <div class="box" style="border-color:var(--ink)">
+        <div class="row" style="justify-content:space-between;align-items:flex-end"><div><div class="k">觀相 · 관상 감정서</div><h3 style="margin:2px 0 8px;font-size:20px">타고난 얼굴 풀이</h3></div><div class="stampx hj" style="position:static;border:2px solid var(--seal);color:var(--seal);padding:2px 5px;transform:rotate(6deg);margin-bottom:10px">觀相</div></div>
+        <canvas id="gsCv" style="width:100%;display:block;border:1px solid var(--line);touch-action:manipulation"></canvas>
+        <p class="tapnote">빨간 동그라미가 찾은 점이에요. 점을 누르면 지우고, 놓친 점은 그 자리를 눌러 추가해요.</p>
+        <div id="gsAnimal" style="margin:10px 0 6px"></div>
+        <div class="k" style="margin-top:10px">十二宮 · 부위별 관상</div>
+        <div id="gsItems"></div>
+      </div>
+      <div class="box"><div class="k">點 · 점 관상</div><div id="gsMoles" style="margin-top:6px"></div></div>
+      <button class="btn seal" id="bSaveGs">관상 감정서 저장</button>
+      <p class="legal" style="margin-top:8px">재미로 보는 관상이에요. 점 시술 여부는 피부과 전문의와 상담하세요.</p>
+    </div><img class="preview" id="faceImg" alt="오늘의 얼굴 운세"><button class="btn" id="bSaveFace" style="margin-top:10px">폴라로이드 저장</button></div>
+  <button class="btn ghost" id="bFaceClose" style="margin-top:10px">닫기</button>
+</div></div>
+
+<!-- 전문 리포트 -->
+<div class="sheet" id="prem" hidden><div class="in">
+  <div class="k">PREMIUM REPORT</div><h2 id="premH">전문 사주 리포트</h2>
+  <div id="premAsk"><p class="muted">결혼운과 대운은 성별에 따라 보는 법이 달라요.</p>
+    <div class="seg" id="genderSeg"><button data-g="M">남자</button><button data-g="F">여자</button></div>
+    <button class="btn" id="bPremGo" style="margin-top:14px">리포트 만들기</button></div>
+  <div id="premOut" hidden></div>
+  <button class="btn" id="bPremSave" hidden style="margin-top:10px">리포트 이미지로 저장</button>
+  <button class="btn ghost" id="bPremClose" style="margin-top:8px">닫기</button>
+</div></div>
+
+<!-- 결제 -->
+<div class="sheet" id="pw" hidden><div class="in">
+  <div class="k">LIFETIME 990</div><h2>상팔자 평생 이용권</h2>
+  <p class="muted" id="pwWhy"></p>
+  <ul class="list"><li>✓ 사주 자세히 (연애·돈·일·신살)</li><li>✓ 행운의 물건·숫자·방향·시간 전부</li><li>✓ 피할 것 알려 주기</li><li>✓ 궁합 4컷</li><li>✓ 말투 3종</li><li>✓ 얼굴·착장 운세 전체</li><li>✓ 한 번 결제로 끝, 매달 돈 안 나가요</li></ul>
+  <button class="btn" id="pwBuy" style="margin-top:14px"><span id="pwPrice">평생 이용권 990원</span></button>
+  <div class="row" style="justify-content:space-between;margin-top:8px"><button class="muted" id="pwRestore">구매 복원</button><button class="muted" id="pwClose">나중에</button></div>
+</div></div>
+
+<!-- 웹 체험판: 출시 알림 -->
+<div class="sheet" id="wl" hidden><div class="in">
+  <div class="k">APP · 곧 출시</div><h2>앱에서는 전부 열려요</h2>
+  <p class="muted">지금 보시는 건 웹 체험판이에요. 안드로이드 앱이 곧 나와요. 앱에서는 아래가 모두 열려요.</p>
+  <ul class="list"><li>사주 자세히 · 행운 아이템 전부 · 피할 것</li><li>전생 전체 이야기 · 희귀 전생 카드</li><li>관상 전체 · 점 관상 · 연인·사업 파트너 얼굴</li><li>궁합 4컷 · 고민 타로 무제한</li><li>990원 한 번이면 평생</li></ul>
+  <button class="btn seal" id="bWl" style="margin-top:14px">출시 알림 받기</button>
+  <button class="btn ghost" id="bWlClose" style="margin-top:8px">계속 둘러보기</button>
+</div></div>
+
+<!-- 다른 사람 -->
+<div class="sheet" id="pp" hidden><div class="in">
+  <div class="k">他人 四柱 · 다른 사람</div><h2 id="ppH">다른 사람 사주 보기</h2>
+  <p class="muted">가족, 친구, 연인 사주도 저장해 두고 볼 수 있어요. 폰 안에만 저장돼요.</p>
+  <label class="muted">이름(별명)</label><input id="pName" maxlength="10" placeholder="예: 엄마">
+  <label class="muted" style="display:block;margin-top:10px">생년월일 (양력)</label><input id="pDate" type="date" value="1990-01-01">
+  <label class="muted" style="display:block;margin-top:10px">태어난 시간</label><select id="pHour"></select>
+  <label class="muted" style="display:block;margin-top:10px">성별 (전문 리포트에 써요)</label><div class="seg" id="pGender"><button data-g="M">남자</button><button data-g="F">여자</button></div>
+  <button class="btn" id="bPPSave" style="margin-top:16px">저장하고 사주 보기</button>
+  <button class="btn ghost" id="bPPClose" style="margin-top:8px">닫기</button>
+</div></div>
+
+<!-- 풀이 -->
+<div class="sheet" id="ex" hidden><div class="in">
+  <div id="exBody"></div>
+  <button class="btn" id="bExClose" style="margin-top:14px">알겠어요</button>
+</div></div>
+
+<button id="webBar" hidden>웹 체험판이에요 · 앱에서는 전부 열려요 ›</button>
+<div class="toast" id="toast"></div>
+<script src="saju.js"></script><script src="content.js"></script><script src="fortune.js"></script><script src="cards.js"></script><script src="premium.js"></script><script src="explain.js"></script><script src="gwansang.js"></script><script src="ask.js"></script><script src="pastlife.js"></script><script src="app.js"></script>
+</body></html>
